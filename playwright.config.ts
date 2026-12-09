@@ -12,6 +12,7 @@ import { defineConfig, devices } from '@playwright/test';
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
+  globalSetup: "./global-setup.ts",
   testDir: './tests',
   /* Run tests in files in parallel */
   // fullyParallel: true,
@@ -34,6 +35,7 @@ export default defineConfig({
     screenshot: 'on',
     video: 'off',
     testIdAttribute: 'data-test',
+    storageState: './playwright/.auth/auth.json',
     // trace: 'on-first-retry',
   },
 
