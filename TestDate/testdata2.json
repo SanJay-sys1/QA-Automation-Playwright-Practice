@@ -1,0 +1,20 @@
+[
+    {
+        "fname": "Test",
+        "mname": "Automate",
+        "lname": "Code",
+        "email": "testcodeautomate@gmail.com"
+    },
+    {
+        "fname": "Automate",
+        "mname": "Test",
+        "lname": "Code",
+        "email": "testcodeautomate@gmail.com"
+    },
+    {
+        "fname": "Code",
+        "mname": "Test",
+        "lname": "Automate",
+        "email": "testcodeautomate@gmail.com"
+    }
+]
