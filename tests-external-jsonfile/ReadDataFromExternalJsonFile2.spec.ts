@@ -1,6 +1,6 @@
 import {expect, test} from '@playwright/test';
-import data1 from '../TestDate/logindata.json';
-import data2 from '../TestDate/testdata2.json';
+import data1 from '../TestData/logindata.json';
+import data2 from '../TestData/testdata2.json';
 
 
 test.beforeEach(async ({ page }) => {
