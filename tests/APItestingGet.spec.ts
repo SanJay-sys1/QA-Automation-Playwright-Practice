@@ -1,18 +1,18 @@
-import {test, request, expect} from "@playwright/test"
+import { test, request, expect } from "@playwright/test";
 
-let reqContext1
-test.beforeAll("Before All the test", async() =>{
-    reqContext1 = await request.newContext({
-        baseURL: "https://restful-booker.herokuapp.com",
-        extraHTTPHeaders: {
-            Accept: "application/json"
-        }
-    })
-})
+let reqContext1;
+test.beforeAll("Before All the test", async () => {
+  reqContext1 = await request.newContext({
+    baseURL: "https://restful-booker.herokuapp.com",
+    extraHTTPHeaders: {
+      Accept: "application/json",
+    },
+  });
+});
 // test("API Testing Get Practice 1", async({request}) =>{
 //     const resp1 = await request.get("https://restful-booker.herokuapp.com/booking")
 //     console.log(await resp1.json())
-//     
+//
 
 // })
 
@@ -25,47 +25,44 @@ test.beforeAll("Before All the test", async() =>{
 
 // })
 
-test("API Testing Get Practice 1", async({}) =>{
-    const resp1 = await reqContext1.get("/booking")
-    console.log(await resp1.json())
+test("API Testing Get Practice 1", async ({}) => {
+  const resp1 = await reqContext1.get("/booking");
+  console.log(await resp1.json());
+});
 
-})
+test("API Testing Get Practice 2", async ({}) => {
+  const resp1 = await reqContext1.get("/booking/113");
+  console.log(await resp1.json());
+});
 
-test("API Testing Get Practice 2", async({}) =>{
-    const resp1 = await reqContext1.get("/booking/113")
-    console.log(await resp1.json())
+test("API Testing Get Practice 3", async ({}) => {
+  const resp1 = await reqContext1.get("/booking?firstname=John&lastname=Smith");
+  console.log(await resp1.json());
+});
 
-})
+test("API Testing Get Practice 4", async ({}) => {
+  const resp1 = await reqContext1.get("/booking", {
+    params: {
+      firstname: "John",
+      lastname: "Smith",
+    },
+  });
+  console.log(await resp1.json());
+});
 
-test("API Testing Get Practice 3", async({}) =>{
-    const resp1 = await reqContext1.get("/booking?firstname=John&lastname=Smith")
-    console.log(await resp1.json())
-
-})
-
-test("API Testing Get Practice 4", async({}) =>{
-    const resp1 = await reqContext1.get("/booking", {
-        params:{
-            firstname:"John",
-            lastname:"Smith"
-        }
-    })
-    console.log(await resp1.json())
-
-})
-
-test("API Testing Get Practice 5", async({}) =>{
-    const resp1 = await reqContext1.get("/booking/61")
-    console.log(await resp1.json())
-    expect(resp1.status()).toBe(200)
-    expect(resp1.ok()).toBeTruthy()
-
-})
+test("API Testing Get Practice 5", async ({}) => {
+  const resp1 = await reqContext1.get("/booking/61");
+  console.log(await resp1.json());
+  expect(resp1.status()).toBe(200);
+  expect(resp1.ok()).toBeTruthy();
+});
 
 test("API with UI verification", async ({ request, page }) => {
-    const resp2 = await request.get("https://api.demoblaze.com/entries");
-    const jsonresp2 = await resp2.json();
-    console.log(jsonresp2.Items[0].title);
-    await page.goto("https://www.demoblaze.com/")
-    await expect(page.getByRole('link', {name: 'Samsung galaxy s6'})).toHaveText(jsonresp2.Items[0].title)
+  const resp2 = await request.get("https://api.demoblaze.com/entries");
+  const jsonresp2 = await resp2.json();
+  console.log(jsonresp2.Items[0].title);
+  await page.goto("https://www.demoblaze.com/");
+  await expect(
+    page.getByRole("link", { name: "Samsung galaxy s6" }),
+  ).toHaveText(jsonresp2.Items[0].title);
 });
